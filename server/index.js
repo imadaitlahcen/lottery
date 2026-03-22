@@ -14,8 +14,6 @@ if (process.env.NODE_ENV === 'production') {
   app.set('trust proxy', 1);
 }
 
-// --- Security Middleware ---
-// 1. Helmet: Sets various HTTP headers for security
 app.use(helmet());
 
 const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
@@ -33,13 +31,11 @@ app.use(cors({
   optionsSuccessStatus: 200
 }));
 
-// 3. Body Parser: Handle JSON data
-app.use(express.json({ limit: '10kb' })); // Limit body size to prevent DoS
+app.use(express.json({ limit: '10kb' }));
 
-// 4. Rate Limiting: Limit requests to the API
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   message: {
     success: false,
     message: 'Trop de tentatives de participation. Veuillez réessayer plus tard.'
@@ -47,7 +43,6 @@ const limiter = rateLimit({
 });
 app.use('/api/v1/participants', limiter);
 
-// --- Database Connection ---
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ Connecté à MongoDB avec succès.'))
   .catch((err) => {
@@ -55,15 +50,12 @@ mongoose.connect(process.env.MONGODB_URI)
     process.exit(1);
   });
 
-// --- Routes ---
 app.use('/api/v1/participants', participantRoutes);
 
-// --- Health Check ---
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Le serveur est opérationnel.' });
 });
 
-// --- Global Error Handling ---
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -72,7 +64,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// --- Start Server ---
 app.listen(PORT, () => {
   console.log(`🚀 Serveur en ligne sur le port ${PORT}`);
 });

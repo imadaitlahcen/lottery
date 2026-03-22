@@ -34,7 +34,7 @@ const ParticipationForm = () => {
   const [status, setStatus] = useState('idle');
   const [errors, setErrors] = useState({});
   const [serverMessage, setServerMessage] = useState('');
-  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
+  const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
   const validate = () => {
     const newErrors = {};
@@ -70,7 +70,7 @@ const ParticipationForm = () => {
     setServerMessage('');
 
     try {
-      const response = await axios.post(`${apiBaseUrl}/api/v1/participants`, formData);
+      const response = await axios.post(`${apiUrl}/api/v1/participants`, formData);
       if (response.data.success) {
         setStatus('success');
       }
