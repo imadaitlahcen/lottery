@@ -69,7 +69,7 @@ const PrizeGrid = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 border text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 ${
+                className={`min-h-11 px-5 py-3 border text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 ${
                   activeCategory === cat 
                     ? "bg-white text-black border-white" 
                     : "bg-transparent text-zinc-500 border-zinc-800 hover:border-zinc-500"
@@ -129,6 +129,17 @@ const PrizeGrid = () => {
           ))}
 
           <div className="flex-shrink-0 w-[10vw]"></div>
+        </div>
+
+        <div className="mt-6 flex md:hidden items-center justify-center gap-3 px-6 text-zinc-400">
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
+            {t('prizes.swipe_hint', 'Faites glisser')}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <div className="h-1.5 w-6 bg-amber-300/60"></div>
+            <div className="h-1.5 w-2 bg-zinc-700"></div>
+            <div className="h-1.5 w-2 bg-zinc-700"></div>
+          </div>
         </div>
       </div>
     </section>
