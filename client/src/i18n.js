@@ -12,17 +12,17 @@ const resources = {
       },
       hero: {
         badge: "L'Excellence à Portée de Main",
-        title_start: "AJI NESBO ",
-        title_highlight: "3LIKE",
+        title_start: "PARTICIPER",
+        title_highlight: "POUR GAGNER",
         subtitle: "Plongez dans l'univers du prestige. Tentez de remporter notre sélection exclusive d'appareils haute couture pour votre demeure.",
-        cta_main: "Participer à l'Exception",
-        cta_sub: "Découvrir la collection"
+        cta_main: "Participer",
+        cta_sub: "Découvrir les cadeaux"
       },
       prizes: {
         badge: "La Collection Exclusive",
         title_start: "Découvrez ",
-        title_highlight: "l'Excellence",
-        subtitle: "Faites glisser pour explorer nos lots d'exception sélectionnés pour votre demeure.",
+        title_highlight: "les cadeaux",
+        subtitle: "Faites glisser pour explorer nos lots de cadeau sélectionnés pour vous.",
         categories: {
           all: "Tous",
           grand_prix: "Grand Prix",
@@ -33,8 +33,8 @@ const resources = {
         edition: "Édition Prestige"
       },
       form: {
-        sidebar_title: "Rejoignez l'Élite.",
-        sidebar_subtitle: "Le privilège de gagner commence par une simple inscription.",
+        sidebar_title: "Participez a la compétition.",
+        sidebar_subtitle: "Pour gagner commence par une simple inscription.",
         features: ["Tirage certifié", "Protection des données", "Notification instantanée"],
         footer_rights: "Édition 2026 — Tous droits réservés",
         labels: {
