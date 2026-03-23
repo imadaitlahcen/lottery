@@ -5,7 +5,7 @@ import { Loader2, CheckCircle } from 'lucide-react';
 
 const InputField = ({ label, name, type = 'text', placeholder, value, onChange, error }) => (
   <div className="relative space-y-3 group">
-    <label className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 group-focus-within:text-white transition-colors">
+    <label className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-200/70 group-focus-within:text-white transition-colors">
       {label}
     </label>
     <input
@@ -14,7 +14,7 @@ const InputField = ({ label, name, type = 'text', placeholder, value, onChange, 
       placeholder={placeholder}
       value={value}
       onChange={onChange}
-      className="w-full min-h-11 bg-zinc-950 border border-zinc-800 px-4 py-3 text-base font-light text-white placeholder:text-zinc-700 focus:outline-none focus:border-white transition-all duration-300"
+      className="w-full min-h-11 rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-base font-light text-white placeholder:text-zinc-200/30 focus:outline-none focus:ring-2 focus:ring-pink-400/60 focus:border-white/20 transition-all duration-300 backdrop-blur-md"
     />
     {error && <p className="text-red-500 text-[10px] font-bold uppercase mt-2 tracking-widest">{error}</p>}
   </div>
@@ -101,34 +101,34 @@ const ParticipationForm = () => {
   }
 
   return (
-    <section id="participation-form" className="py-32 bg-black border-t border-zinc-900">
+    <section id="participation-form" className="relative py-24 bg-[#070A1A] overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(251,146,60,0.12),_transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(168,85,247,0.14),_transparent_55%)]" />
       <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-0 border border-zinc-900 overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden relative z-10">
           
-          {/* Editorial Sidebar */}
-          <div className="lg:col-span-2 p-6 sm:p-10 lg:p-12 bg-zinc-900 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-800">
+          <div className="lg:col-span-2 p-6 sm:p-10 lg:p-12 bg-white/5 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
             <div className="space-y-10">
-              <h2 className="text-3xl sm:text-4xl font-bold leading-[0.95] tracking-tight uppercase">{t('form.sidebar_title')}</h2>
-              <p className="text-zinc-400 text-base sm:text-lg font-light leading-relaxed">
+              <h2 className="text-3xl sm:text-4xl font-bold leading-[0.95] tracking-tight text-white">{t('form.sidebar_title')}</h2>
+              <p className="text-zinc-200/70 text-base sm:text-lg font-light leading-relaxed">
                 {t('form.sidebar_subtitle')}
               </p>
               <div className="space-y-4 pt-4">
                 {t('form.features', { returnObjects: true }).map((item) => (
-                  <div key={item} className="flex items-center gap-4 text-zinc-400">
-                    <div className="w-4 h-[1px] bg-zinc-700"></div>
+                  <div key={item} className="flex items-center gap-4 text-zinc-200/80">
+                    <div className="w-4 h-[1px] bg-white/15"></div>
                     <span className="font-bold text-[10px] uppercase tracking-[0.2em]">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-700 mt-20">
+            <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-200/40 mt-20">
               {t('form.footer_rights')}
             </div>
           </div>
 
-          {/* Form Content */}
-          <div className="lg:col-span-3 p-6 sm:p-10 lg:p-12 bg-black">
+          <div className="lg:col-span-3 p-6 sm:p-10 lg:p-12 bg-white/5">
             <form onSubmit={handleSubmit} className="space-y-12">
               <div className="hidden" aria-hidden="true">
                 <input type="text" name="honeypot" value={formData.honeypot} onChange={handleChange} tabIndex="-1" autoComplete="off" />
@@ -182,9 +182,9 @@ const ParticipationForm = () => {
                     onChange={handleChange}
                     className="peer hidden"
                   />
-                  <div className="w-6 h-6 border border-zinc-700 peer-checked:bg-white peer-checked:border-white transition-all duration-200"></div>
+                  <div className="w-6 h-6 rounded-md border border-white/20 bg-white/5 peer-checked:bg-gradient-to-r peer-checked:from-orange-500 peer-checked:via-pink-500 peer-checked:to-violet-500 transition-all duration-200"></div>
                 </div>
-                <label htmlFor="acceptTerms" className="text-xs text-zinc-400 font-light leading-relaxed cursor-pointer group-hover:text-zinc-200 transition-colors tracking-wide">
+                <label htmlFor="acceptTerms" className="text-xs text-zinc-200/70 font-light leading-relaxed cursor-pointer group-hover:text-white transition-colors tracking-wide">
                   {t('form.terms')}
                 </label>
               </div>
@@ -199,7 +199,7 @@ const ParticipationForm = () => {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full min-h-11 bg-white text-black font-bold uppercase tracking-[0.3em] text-[10px] py-4 transition-all hover:bg-zinc-200 disabled:opacity-30 active:scale-[0.99]"
+                className="w-full min-h-11 rounded-2xl font-bold uppercase tracking-[0.3em] text-[10px] py-4 transition-all disabled:opacity-40 active:scale-[0.99] bg-gradient-to-r from-orange-500 via-pink-500 to-violet-500 text-white shadow-lg shadow-pink-500/20 hover:brightness-110 button-shine"
               >
                 <span className="flex items-center justify-center gap-4">
                   {status === 'loading' ? (
@@ -216,6 +216,17 @@ const ParticipationForm = () => {
           </div>
         </div>
       </div>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes shine {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .button-shine {
+          background-size: 200% 200%;
+          animation: shine 3.2s ease-in-out infinite;
+        }
+      `}} />
     </section>
   );
 };

@@ -12,8 +12,8 @@ const resources = {
       },
       hero: {
         badge: "L'Excellence à Portée de Main",
-        title_start: "L'Art de ",
-        title_highlight: "Gagner",
+        title_start: "AJI NESBO ",
+        title_highlight: "3LIKE",
         subtitle: "Plongez dans l'univers du prestige. Tentez de remporter notre sélection exclusive d'appareils haute couture pour votre demeure.",
         cta_main: "Participer à l'Exception",
         cta_sub: "Découvrir la collection"
@@ -26,6 +26,7 @@ const resources = {
         categories: {
           all: "Tous",
           grand_prix: "Grand Prix",
+          tv: "TV & Home Cinéma",
           kitchen: "Cuisine",
           home: "Maison"
         },
@@ -90,6 +91,7 @@ const resources = {
         categories: {
           all: "All",
           grand_prix: "Grand Prize",
+          tv: "TV & Home Cinema",
           kitchen: "Kitchen",
           home: "Home"
         },
@@ -154,6 +156,7 @@ const resources = {
         categories: {
           all: "Todos",
           grand_prix: "Gran Premio",
+          tv: "TV y Cine en Casa",
           kitchen: "Cocina",
           home: "Hogar"
         },
@@ -218,6 +221,7 @@ const resources = {
         categories: {
           all: "Alle",
           grand_prix: "Großer Preis",
+          tv: "TV & Heimkino",
           kitchen: "Küche",
           home: "Haus"
         },
