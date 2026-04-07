@@ -48,9 +48,10 @@ const PrizeGrid = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const MotionDiv = motion.div;
 
-  const filteredPrizes = activeCategory === "all" 
-    ? prizes 
-    : prizes.filter(p => p.categoryKey === activeCategory);
+  const normalizedActiveCategory = String(activeCategory || '').toLowerCase();
+  const filteredPrizes = normalizedActiveCategory === "all"
+    ? prizes
+    : prizes.filter(p => String(p.categoryKey || '').toLowerCase() === normalizedActiveCategory);
 
   const listVariants = {
     hidden: {},
@@ -89,14 +90,14 @@ const PrizeGrid = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => setActiveCategory(String(cat || '').toLowerCase())}
                 className={`min-h-11 rounded-2xl px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 border ${
-                  activeCategory === cat 
+                  normalizedActiveCategory === String(cat || '').toLowerCase()
                     ? "bg-white/15 text-white border-white/20 backdrop-blur-md shadow-lg shadow-pink-500/10" 
                     : "bg-white/5 text-zinc-200/70 border-white/10 backdrop-blur-md hover:bg-white/10"
                 }`}
               >
-                {t(`prizes.categories.${cat}`)}
+                {t(`prizes.categories.${String(cat || '').toLowerCase()}`)}
               </button>
             ))}
           </div>
@@ -133,7 +134,7 @@ const PrizeGrid = () => {
                   <div className="flex flex-col flex-1 p-6 sm:p-8">
                     <div className="flex items-start justify-between gap-4">
                       <span className="rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-4 py-2 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-100">
-                        {t(`prizes.categories.${prize.categoryKey}`)}
+                        {t(`prizes.categories.${String(prize.categoryKey || '').toLowerCase()}`)}
                       </span>
                       <div className="text-white/90">{prize.icon}</div>
                     </div>
