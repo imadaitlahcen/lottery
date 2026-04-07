@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '20.x'
 
-      - name: npm install, build, and test
+      - name: npm install and build
         run: |
           npm install
           npm run build --if-present
@@ -33,7 +33,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: ./server # 👈 CORRECTION ICI : on ne transfère que le dossier du serveur
+          path: ./server
 
   deploy:
     runs-on: ubuntu-latest
@@ -51,5 +51,5 @@ jobs:
         with:
           app-name: 'visit-counter-app'
           slot-name: 'Production'
-          package: . # Ici le package "." correspondra directement à l'intérieur du dossier server
+          package: .
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_42A11599176F4BCBB6C0BD7035CFC615 }}
